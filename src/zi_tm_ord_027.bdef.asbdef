@@ -1,0 +1,53 @@
+unmanaged implementation in class zbp_i_tm_ord_027 unique;
+strict ( 2 );
+
+define behavior for ZI_TM_ORD_027 alias Order
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) OrderId;
+  association _Items { create; }
+
+
+  mapping for ztm_ord_027
+  {
+    OrderId = order_id;
+    OrderDesc = order_desc;
+    SourceLocation = source_location;
+    DestLocation = dest_location;
+    CargoWeight = cargo_weight;
+    WeightUnit = weight_unit;
+    Status = status;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_TM_ITM_027 alias OrderItem
+lock dependent by _Order
+authorization dependent by _Order
+{
+  update;
+  delete;
+  field ( readonly : update ) ItemId;
+  field ( readonly ) OrderId;
+  association _Order;
+
+  mapping for ztm_itm_027
+  {
+    ItemId = item_id;
+    OrderId = order_id;
+    ProductName = product_name;
+    Quantity = quantity;
+    QuantityUnit = quantity_unit;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,19 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_TM_ORD_027 alias Order
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Items { create; }
+}
+
+define behavior for ZC_TM_ITM_027 alias OrderItem
+{
+  use update;
+  use delete;
+
+  use association _Order;
+}

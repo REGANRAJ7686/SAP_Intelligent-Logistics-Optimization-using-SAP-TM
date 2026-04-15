@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'Logistics Order',
+                typeNamePlural: 'Logistics Orders',
+                title: { type: #STANDARD, value: 'OrderId' } } }
+                
+annotate view ZC_TM_ORD_027
+  with 
+{
+  @UI.facet: [
+    { id: 'OrderData', 
+      purpose: #STANDARD, 
+      type: #IDENTIFICATION_REFERENCE, 
+      label: 'Order Details', 
+      position: 10 },
+      
+    { id: 'Items', 
+      purpose: #STANDARD, 
+      type: #LINEITEM_REFERENCE, 
+      label: 'Order Items', 
+      position: 20, 
+      targetElement: '_Items' }
+  ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'Order ID' } ],
+         identification: [ { position: 10, label: 'Order ID' } ] }
+  @UI.hidden: true  -- This ensures the UI doesn't ask for a GUID when creating
+  OrderId;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Description' } ],
+         identification: [ { position: 20, label: 'Description' } ],
+         selectionField: [ { position: 10 } ] }
+  OrderDesc;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Source' } ],
+         identification: [ { position: 30, label: 'Source Location' } ] }
+  SourceLocation;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Destination' } ],
+         identification: [ { position: 40, label: 'Destination Location' } ] }
+  DestLocation;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Weight' } ],
+         identification: [ { position: 50, label: 'Cargo Weight' } ] }
+  CargoWeight;
+
+  @UI: { lineItem:       [ { position: 60, label: 'Status' } ],
+         identification: [ { position: 60, label: 'Order Status' } ],
+         selectionField: [ { position: 20 } ] }
+  Status;
+
+  /* Admin Data - Hidden from UI */
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Logistics 22CS027'
+define service ZSD_TM_ORD_027 {
+  expose ZC_TM_ORD_027 as LogisticsOrder;
+  expose ZC_TM_ITM_027 as OrderItem;
+}
